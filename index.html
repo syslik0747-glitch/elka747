@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Бешеная Ёлка — Коллекция Техники</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Экран Загрузки -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="neon-tree-wrapper">
+      <svg class="neon-tree-svg" viewBox="0 0 100 120" fill="none">
+        <path d="M50 20 L35 45 L42 45 L25 70 L35 70 L15 100 L85 100 L65 70 L75 70 L58 45 L65 45 Z" stroke="#00ffaa" stroke-width="2.5" fill="rgba(0, 255, 170, 0.05)"/>
+        <polygon points="50,6 53,15 62,15 55,20 57,29 50,24 43,29 45,20 38,15 47,15" fill="#ffd700"/>
+      </svg>
+    </div>
+    <div class="splash-title">🎄 Бешеная Ёлка 🎄</div>
+    <div class="splash-creator">Создатель: СанЁк</div>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-text" id="progressText">Загрузка... 0%</div>
+  </div>
+
+  <!-- Главное окно игры -->
+  <div class="game-container">
+    <div class="mobile-tabs">
+      <button class="tab-btn active" id="tabTreeBtn">🎄 Ёлочка</button>
+      <button class="tab-btn" id="tabShopBtn">🛍️ Магазин</button>
+    </div>
+
+    <!-- Секция кликера -->
+    <div class="clicker-section active-tab" id="clickArea">
+      <div class="score-board">
+        <div class="snowflakes-count" id="scoreDisplay">0 ❄️</div>
+        <div class="per-second" id="cpsDisplay">В секунду: 0 ❄️/сек</div>
+      </div>
+
+      <div class="tree-container" id="treeBtn">
+        <div class="tree">
+          <div class="star"></div>
+          <div class="layer layer-1"></div>
+          <div class="layer layer-2"></div>
+          <div class="layer layer-3"></div>
+          <div class="trunk"></div>
+        </div>
+      </div>
+
+      <div class="case-panel">
+        <div>🎁 Кейсов: <b id="casesCount" style="color: #ffd700;">0</b></div>
+        <button class="open-case-btn" id="openCaseBtn">Открыть кейс</button>
+      </div>
+
+      <button class="inventory-open-btn" id="openInventoryBtn">📦 Коллекция техники</button>
+    </div>
+
+    <!-- Секция магазина -->
+    <div class="shop-section" id="shopSection">
+      <div class="shop-title">🛍️ Улучшения</div>
+      <div class="upgrades-list" id="upgradesContainer"></div>
+      <button class="reset-btn" id="resetSaveBtn">Сбросить сохранение</button>
+    </div>
+  </div>
+
+  <!-- Окно инвентаря / коллекции техники -->
+  <div class="inventory-overlay" id="inventoryModal" hidden>
+    <section class="inventory-box" role="dialog" aria-modal="true" aria-labelledby="inventoryTitle">
+      <header class="inventory-header">
+        <div>
+          <h2 id="inventoryTitle">📦 Коллекция техники</h2>
+          <p id="collectionProgress">Собрано: 0 из 0</p>
+        </div>
+        <button class="inventory-close-btn" id="closeInventoryBtn" aria-label="Закрыть инвентарь">✕</button>
+      </header>
+      <p class="inventory-note">
+        Открывай новогодние кейсы и собирай коллекцию гаджетов! Повторные предметы накапливаются в инвентаре.
+      </p>
+      <div class="inventory-grid" id="inventoryGrid"></div>
+    </section>
+  </div>
+
+  <!-- Модальное окно открытия кейса (Рулетка) -->
+  <div class="modal-overlay" id="rouletteModal">
+    <div class="roulette-box">
+      <h3 style="color: #ffd700;">🎄 Открытие подарка!</h3>
+      <div class="roulette-window" id="rouletteWindow">
+        <div class="roulette-pointer"></div>
+        <div class="roulette-tape" id="rouletteTape"></div>
+      </div>
+      <div class="win-announcement" id="winAnnouncement">Крутим барабан...</div>
+      <button class="open-case-btn" id="closeRouletteBtn" style="margin-top: 15px; display: none;">Забрать награду</button>
+    </div>
+  </div>
+
+  <!-- Подключение скриптов в правильном порядке -->
+  <script src="shop.js"></script>
+  <script src="inventory.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
